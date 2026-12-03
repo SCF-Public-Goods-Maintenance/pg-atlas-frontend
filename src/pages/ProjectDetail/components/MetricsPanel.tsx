@@ -14,7 +14,16 @@ import type { ProjectDetailResponse } from "@pg-atlas/data-sdk";
 const CARD_CLASS =
   "flex flex-col justify-between rounded-xl bg-white p-3 sm:p-4 shadow-sm dark:border dark:border-white/15 dark:bg-white/5 dark:shadow-none";
 
+const LINK_PILL_CLASS =
+  "inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-surface-dark/70 transition-colors hover:bg-gray-50 dark:border-white/15 dark:text-white/60 dark:hover:bg-white/10";
+
 export function MetricsPanel({ project }: { project: ProjectDetailResponse }) {
+  const maintainers = project.metadata?.maintainers ?? [];
+  const hasMaintainers = maintainers.length > 0;
+  const hasFooter =
+    project.metadata?.website ||
+    project.metadata?.x_profile ||
+    project.updated_at;
   const metrics: Metric[] = [
     {
       label: "Active Contributors (30d)",
@@ -112,7 +121,7 @@ export function MetricsPanel({ project }: { project: ProjectDetailResponse }) {
             href={project.git_owner_url}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-surface-dark/70 transition-colors hover:bg-gray-50 dark:border-white/15 dark:text-white/60 dark:hover:bg-white/10"
+            className={LINK_PILL_CLASS}
           >
             <Github className="h-4 w-4" aria-hidden="true" />
             GitHub
@@ -120,52 +129,70 @@ export function MetricsPanel({ project }: { project: ProjectDetailResponse }) {
         )}
       </div>
 
-      {(project.metadata?.description ||
-        project.metadata?.website ||
-        project.metadata?.x_profile ||
-        project.updated_at) && (
+      {(project.metadata?.description || hasMaintainers || hasFooter) && (
         <div className="mt-5 space-y-3 border-t border-gray-100 pt-5 dark:border-white/10">
           {project.metadata?.description && (
             <p className="text-base leading-relaxed text-surface-dark/80 dark:text-white/70">
               {project.metadata.description}
             </p>
           )}
-          <div className="flex flex-wrap items-center gap-2">
-            {project.metadata?.website && (
-              <a
-                href={project.metadata.website}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-surface-dark/70 transition-colors hover:bg-gray-50 dark:border-white/15 dark:text-white/60 dark:hover:bg-white/10"
-              >
-                <ExternalLink className="h-4 w-4" />
-                Website
-              </a>
-            )}
-            {project.metadata?.x_profile && (
-              <a
-                href={
-                  project.metadata.x_profile.startsWith("http")
-                    ? project.metadata.x_profile
-                    : `https://x.com/${project.metadata.x_profile}`
-                }
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-3 py-1.5 text-sm font-medium text-surface-dark/70 transition-colors hover:bg-gray-50 dark:border-white/15 dark:text-white/60 dark:hover:bg-white/10"
-              >
-                @
-                {project.metadata.x_profile
-                  .replace(/^https?:\/\/(twitter\.com|x\.com)\//, "")
-                  .replace(/\/$/, "")}
-              </a>
-            )}
-            {project.updated_at && (
-              <span className="inline-flex items-center gap-1.5 text-sm text-surface-dark/50 dark:text-white/40">
-                <Clock className="h-4 w-4" />
-                Updated {new Date(project.updated_at).toLocaleDateString()}
+          {hasFooter && (
+            <div className="flex flex-wrap items-center gap-2">
+              {project.metadata?.website && (
+                <a
+                  href={project.metadata.website}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={LINK_PILL_CLASS}
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  Website
+                </a>
+              )}
+              {project.metadata?.x_profile && (
+                <a
+                  href={
+                    project.metadata.x_profile.startsWith("http")
+                      ? project.metadata.x_profile
+                      : `https://x.com/${project.metadata.x_profile}`
+                  }
+                  target="_blank"
+                  rel="noreferrer"
+                  className={LINK_PILL_CLASS}
+                >
+                  @
+                  {project.metadata.x_profile
+                    .replace(/^https?:\/\/(twitter\.com|x\.com)\//, "")
+                    .replace(/\/$/, "")}
+                </a>
+              )}
+              {project.updated_at && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-surface-dark/50 dark:text-white/40">
+                  <Clock className="h-4 w-4" />
+                  Updated {new Date(project.updated_at).toLocaleDateString()}
+                </span>
+              )}
+            </div>
+          )}
+          {hasMaintainers && (
+            <div className="flex flex-wrap items-center gap-2 border-t border-gray-100 pt-3 first:border-t-0 first:pt-0 dark:border-white/10">
+              <span className="text-sm font-medium text-surface-dark/70 dark:text-white/60">
+                Team:
               </span>
-            )}
-          </div>
+              {maintainers.map(({ github_login }) => (
+                <a
+                  key={github_login}
+                  href={`https://github.com/${encodeURIComponent(github_login)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${LINK_PILL_CLASS} max-w-full`}
+                >
+                  <Github className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="min-w-0 break-all">{github_login}</span>
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </section>
