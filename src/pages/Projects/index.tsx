@@ -42,6 +42,7 @@ function ProjectsTable() {
     offset: pagination.pageIndex * pagination.pageSize,
     ...(globalFilter ? { search: globalFilter } : {}),
     sort: toSortParam(sorting),
+    forge_owner: search.forgeOwner,
     project_type: search.projectType ?? undefined,
     activity_status: search.activityStatus ?? undefined,
     category: search.category ?? undefined,
@@ -186,6 +187,7 @@ function ProjectsTable() {
 }
 
 export default function Projects() {
+  const { forgeOwner } = projectsIndexRoute.useSearch();
   return (
     <div>
       <h2 className="text-3xl font-bold tracking-tight text-surface-dark dark:text-white">
@@ -194,7 +196,7 @@ export default function Projects() {
       <p className="mt-3 mb-6 text-base leading-relaxed text-surface-dark/70 dark:text-white/70 max-w-2xl">
         Browse SCF-funded projects across the Stellar ecosystem.
       </p>
-      <GitHubLookup />
+      <GitHubLookup key={forgeOwner} owner={forgeOwner} />
       <MuiThemeProvider>
         <ProjectsTable />
       </MuiThemeProvider>

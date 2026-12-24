@@ -17,7 +17,10 @@ import {
 } from "@pg-atlas/data-sdk";
 import { client } from "../client";
 
-type ListProjectsQuery = NonNullable<ListProjectsData["query"]>;
+// SDK 0.9.0 forwards query parameters but predates the forge_owner filter.
+type ListProjectsQuery = NonNullable<ListProjectsData["query"]> & {
+  forge_owner?: string;
+};
 type GetProjectReposQuery = NonNullable<GetProjectReposData["query"]>;
 type GetProjectContributorsQuery = NonNullable<
   GetProjectContributorsData["query"]
