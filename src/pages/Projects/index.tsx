@@ -1,3 +1,4 @@
+import GitHubLookup from "./GitHubLookup";
 import { useMemo } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import {
@@ -193,6 +194,7 @@ export default function Projects() {
       <p className="mt-3 mb-6 text-base leading-relaxed text-surface-dark/70 dark:text-white/70 max-w-2xl">
         Browse SCF-funded projects across the Stellar ecosystem.
       </p>
+      <GitHubLookup />
       <MuiThemeProvider>
         <ProjectsTable />
       </MuiThemeProvider>
