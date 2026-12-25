@@ -14,6 +14,7 @@ import { reposIndexRoute } from "./routes/repos/index";
 import { repoRoute } from "./routes/repos/$canonicalId";
 import { gitlogIndexRoute } from "./routes/gitlog/index";
 import { gitlogArtifactRoute } from "./routes/gitlog/$artifactId";
+import { sbomIndexRoute, sbomDetailRoute } from "./routes/sbom";
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
@@ -30,6 +31,8 @@ const routeTree = rootRoute.addChildren([
   repoRoute,
   gitlogIndexRoute,
   gitlogArtifactRoute,
+  sbomIndexRoute,
+  sbomDetailRoute,
 ]);
 
 export const router = createRouter({ routeTree });

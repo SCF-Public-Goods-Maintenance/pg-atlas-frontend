@@ -9,7 +9,7 @@ import {
 } from "material-react-table";
 import type { GitLogArtifactSummary, SubmissionStatus } from "@pg-atlas/data-sdk";
 import { useGitlogArtifactsListSuspense } from "../../../lib/api/queries/gitlog";
-import { StatusBadge } from "./StatusBadge";
+import { StatusBadge } from "../../../components/atoms/StatusBadge";
 import { gitlogIndexRoute } from "../../../routes/gitlog/index";
 
 /**

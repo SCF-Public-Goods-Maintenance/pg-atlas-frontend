@@ -10,6 +10,7 @@ import {
   GitFork,
   BookOpen,
   FileClock,
+  FileStack,
   Menu,
   X,
   Moon,
@@ -36,6 +37,7 @@ const navSections: NavSection[] = [
     label: "System",
     items: [
       { name: "Gitlog", href: "/gitlog", icon: FileClock },
+      { name: "SBOM Submissions", href: "/sbom", icon: FileStack },
       { name: "About", href: "/about", icon: BookOpen },
     ],
   },
