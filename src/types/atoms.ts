@@ -1,4 +1,5 @@
 export interface BreadcrumbItem {
+  preserveSearch?: boolean;
   label: string;
   href?: string;
 }
