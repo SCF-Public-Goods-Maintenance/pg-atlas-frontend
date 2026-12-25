@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import RefreshButton from "./RefreshButton";
 import { Search } from "lucide-react";
 import { MaterialReactTable, type MRT_ColumnDef } from "material-react-table";
 import type { SbomSubmissionResponse } from "@pg-atlas/data-sdk";
@@ -16,6 +17,7 @@ const columns: MRT_ColumnDef<SbomSubmissionResponse>[] = [
     Cell: ({ row }) => (
       <Link
         to="/sbom/$submissionId"
+        search
         params={{ submissionId: String(row.original.id) }}
         onClick={(event) => event.stopPropagation()}
         className="font-medium text-primary-600 hover:underline dark:text-primary-400"
@@ -50,7 +52,7 @@ export default function SbomSubmissions() {
   const { repository, pageIndex = 0, pageSize = 20 } = sbomIndexRoute.useSearch();
   const navigate = sbomIndexRoute.useNavigate();
   const pagination = { pageIndex, pageSize };
-  const { data, isPending, isError, refetch } = useSbomSubmissions({
+  const { data, isPending, isFetching, isError, refetch } = useSbomSubmissions({
     repository: repository || undefined,
     limit: pageSize,
     offset: pageIndex * pageSize,
@@ -64,7 +66,10 @@ export default function SbomSubmissions() {
 
   return (
     <div className="text-surface-dark dark:text-white">
-      <h2 className="text-3xl font-bold tracking-tight">SBOM Submissions</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-3xl font-bold tracking-tight">SBOM Submissions</h2>
+        <RefreshButton fetching={isFetching} refetch={refetch} />
+      </div>
       <p className="mt-3 mb-6 max-w-2xl leading-relaxed text-surface-dark/70 dark:text-white/70">
         Track software bill of materials (SBOM) submissions. Select a submission to
         inspect its metadata, processing errors and raw artifact.
@@ -116,6 +121,7 @@ export default function SbomSubmissions() {
             muiTableBodyRowProps={({ row }) => ({
               onClick: () => navigate({
                 to: "/sbom/$submissionId",
+                search: true,
                 params: { submissionId: String(row.original.id) },
               }),
               sx: { cursor: "pointer" },

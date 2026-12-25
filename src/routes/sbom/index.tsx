@@ -19,5 +19,6 @@ export const sbomIndexRoute = createRoute({
 export const sbomDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/sbom/$submissionId",
+  validateSearch: (search) => searchSchema.parse(search),
   component: lazy(() => import("../../pages/SbomSubmissions/SubmissionDetail")),
 });
