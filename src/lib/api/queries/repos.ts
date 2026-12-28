@@ -72,7 +72,7 @@ export class RepoDetailRequestError extends Error {
   }
 }
 
-async function fetchRepo(canonicalId: string) {
+export async function fetchRepo(canonicalId: string) {
   const { data, error, response } = await getRepo({
     client,
     path: { canonical_id: canonicalId },
