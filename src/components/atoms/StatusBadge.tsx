@@ -5,14 +5,12 @@ const STATUS_STYLES: Record<SubmissionStatus, string> = {
     "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300",
   processed:
     "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300",
+  skipped:
+    "bg-slate-100 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300",
   failed:
     "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-300",
 };
 
-/**
- * Small pill rendering gitlog artifact status. Colors mirror the
- * pending / processed / failed enum exposed by the SDK.
- */
 export function StatusBadge({ status }: { status: SubmissionStatus }) {
   return (
     <span

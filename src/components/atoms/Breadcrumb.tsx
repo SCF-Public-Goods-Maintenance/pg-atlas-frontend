@@ -18,6 +18,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
               ) : (
                 <Link
                   to={item.href}
+                  search={item.preserveSearch ? true : undefined}
                   className="hover:text-primary-500 transition-colors"
                 >
                   {item.label}
