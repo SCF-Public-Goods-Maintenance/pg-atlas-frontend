@@ -1,6 +1,6 @@
 import type { SubmissionStatus } from "@pg-atlas/data-sdk";
 
-const STATUS_STYLES: Record<SubmissionStatus | "skipped", string> = {
+const STATUS_STYLES: Record<SubmissionStatus, string> = {
   pending:
     "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300",
   processed:
@@ -11,7 +11,7 @@ const STATUS_STYLES: Record<SubmissionStatus | "skipped", string> = {
     "bg-red-100 text-red-700 dark:bg-red-500/10 dark:text-red-300",
 };
 
-export function StatusBadge({ status }: { status: keyof typeof STATUS_STYLES }) {
+export function StatusBadge({ status }: { status: SubmissionStatus }) {
   return (
     <span
       className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium capitalize ${STATUS_STYLES[status]}`}

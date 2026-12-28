@@ -9,11 +9,6 @@ import { client } from "../client";
 
 type ListQuery = NonNullable<ListSbomSubmissionsData["query"]>;
 
-// Optional until backend #142 and the corresponding SDK are released.
-type SubmissionDetail = SbomSubmissionDetailResponse & {
-  replaced_by_submission_id?: number | null;
-};
-
 export function useSbomSubmissions(query: ListQuery) {
   return useQuery({
     queryKey: ["sbom", "list", query],
@@ -27,7 +22,7 @@ export function useSbomSubmissions(query: ListQuery) {
 export function useSbomSubmission(id: number) {
   return useQuery({
     queryKey: ["sbom", "detail", id],
-    queryFn: async (): Promise<SubmissionDetail | null> => {
+    queryFn: async (): Promise<SbomSubmissionDetailResponse | null> => {
       const { data, response, error } = await getSbomSubmission({
         client,
         path: { submission_id: id },
